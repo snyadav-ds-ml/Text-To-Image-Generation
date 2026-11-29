@@ -74,8 +74,7 @@ with st.sidebar:
 prompt = st.text_input(
     "Enter a flower description:",
     placeholder="a bright yellow sunflower with a dark brown center",
-    value=st.session_state.prompt,
-    key="prompt_input"
+    value=st.session_state.prompt
 )
 
 # generate button
@@ -114,6 +113,7 @@ if st.button("Generate", type="primary"):
 # example prompts
 st.markdown("---")
 st.markdown("**Example prompts:**")
+col1, col2 = st.columns(2)
 examples = [
     "a delicate pink cherry blossom branch against a blue sky",
     "a vibrant purple lavender field in full bloom",
@@ -121,7 +121,8 @@ examples = [
     "a pale pink peony in full bloom",
     "a blue iris flower with detailed purple veins",
 ]
-for ex in examples:
-    if st.button(ex, key=f"btn_{ex}"):
+for i, ex in enumerate(examples):
+    col = col1 if i % 2 == 0 else col2
+    if col.button(ex, use_container_width=True):
         st.session_state.prompt = ex
         st.rerun()
