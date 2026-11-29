@@ -32,6 +32,12 @@ else:
     DEVICE = "cpu"
 
 # ---------------------------------------------------------------------------
+# Session state initialization
+# ---------------------------------------------------------------------------
+if "prompt" not in st.session_state:
+    st.session_state.prompt = "a bright yellow sunflower with a dark brown center"
+
+# ---------------------------------------------------------------------------
 # Load pipeline (cached so it only loads once)
 # ---------------------------------------------------------------------------
 @st.cache_resource
@@ -68,7 +74,8 @@ with st.sidebar:
 prompt = st.text_input(
     "Enter a flower description:",
     placeholder="a bright yellow sunflower with a dark brown center",
-    value="a bright yellow sunflower with a dark brown center"
+    value=st.session_state.prompt,
+    key="prompt_input"
 )
 
 # generate button
@@ -115,5 +122,6 @@ examples = [
     "a blue iris flower with detailed purple veins",
 ]
 for ex in examples:
-    if st.button(ex, key=ex):
-        st.session_state["prompt"] = ex
+    if st.button(ex, key=f"btn_{ex}"):
+        st.session_state.prompt = ex
+        st.rerun()
